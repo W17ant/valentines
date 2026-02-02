@@ -309,10 +309,16 @@
 
     // Initialize No button position
     function initNoButton() {
-      const container = document.querySelector('.buttons');
-      const rect = container.getBoundingClientRect();
-      noBtn.style.left = (rect.left + rect.width / 2 + 60) + 'px';
-      noBtn.style.top = (rect.top + rect.height / 2 - 25) + 'px';
+      const yesRect = yesBtn.getBoundingClientRect();
+      // Position No button to the right of Yes on desktop, below on mobile
+      if (window.innerWidth > 500) {
+        noBtn.style.left = (yesRect.right + 30) + 'px';
+        noBtn.style.top = (yesRect.top) + 'px';
+      } else {
+        // Mobile: position below the Yes button
+        noBtn.style.left = (yesRect.left) + 'px';
+        noBtn.style.top = (yesRect.bottom + 20) + 'px';
+      }
     }
 
     // Create confetti
